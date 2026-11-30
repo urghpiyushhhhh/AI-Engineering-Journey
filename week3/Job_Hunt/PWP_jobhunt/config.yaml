@@ -1,0 +1,132 @@
+
+# jobhunt configuration. Everything tunable lives here — no editing Python.
+
+filters:
+  # Title regexes, matched case-insensitively against the job title only.
+  # A title must match at least one include AND zero excludes.
+
+  include_titles:
+    # Software engineering
+    - '\b(software|application|product|technology|development)\s+engineer\b'
+    - '\bsoftware development engineer\b'
+    - '\bsde\b'
+    - '\bsde\s*-?\s*(i{1,3}|[123])\b'
+    - '\bmember of technical staff\b'
+    - '\bprogrammer\b'
+
+    # Full stack development
+    - '\bfull[\s-]?stack\b'
+    - '\bfullstack developer\b'
+    - '\bweb developer\b'
+    - '\bweb engineer\b'
+
+    # Backend development
+    - '\b(back[\s-]?end|backend|server[\s-]?side)\b.*\b(engineer|developer)\b'
+    - '\b(engineer|developer)\b.*\b(back[\s-]?end|backend)\b'
+    - '\bapi developer\b'
+
+    # Frontend development
+    - '\b(front[\s-]?end|frontend|ui)\b.*\b(engineer|developer)\b'
+    - '\b(engineer|developer)\b.*\b(front[\s-]?end|frontend)\b'
+    - '\breact(\.js)?\s*(developer|engineer)\b'
+    - '\bjavascript developer\b'
+
+    # Python development
+    - '\bpython\b.*\b(engineer|developer)\b'
+    - '\b(engineer|developer)\b.*\bpython\b'
+
+    # AI / ML / LLM / RAG
+    - '\b(ai|artificial intelligence)\b.*\b(engineer|developer)\b'
+    - '\b(machine learning|ml)\b.*\b(engineer|developer)\b'
+    - '\b(llm|large language model)\b.*\b(engineer|developer)\b'
+    - '\b(genai|generative ai)\b'
+    - '\b(rag|retrieval augmented generation)\b'
+    - '\bprompt engineer\b'
+    - '\bai application engineer\b'
+    - '\bai software engineer\b'
+
+    # Cloud / Platform / Infrastructure
+    - '\b(cloud|platform|infrastructure|systems|distributed)\b.*\bengineer\b'
+    - '\bdevops engineer\b'
+    - '\bsite reliability engineer\b'
+    - '\bsre\b'
+
+    # Other software / technology roles
+    - '\bqa engineer\b'
+    - '\bautomation engineer\b'
+    - '\btest engineer\b'
+    - '\bsoftware tester\b'
+    - '\btechnical consultant\b'
+    - '\bsolutions engineer\b'
+    - '\bgraduate engineer\b'
+    - '\bgraduate software engineer\b'
+    - '\bassociate software engineer\b'
+    - '\bassociate developer\b'
+    - '\bjunior software engineer\b'
+    - '\bjunior developer\b'
+
+    # Internships / apprenticeships / trainee roles
+    - '\bengineering intern\b'
+    - '\bsoftware intern\b'
+    - '\bdeveloper intern\b'
+    - '\bsoftware engineering intern\b'
+    - '\btechnology intern\b'
+    - '\bbackend intern\b'
+    - '\bfrontend intern\b'
+    - '\bfull[\s-]?stack intern\b'
+    - '\bpython intern\b'
+    - '\bai intern\b'
+    - '\bmachine learning intern\b'
+    - '\btrainee engineer\b'
+    - '\bgraduate trainee\b'
+    - '\bapprentice\b'
+    - '\bintern(ship)?\b'
+
+  # Exclude senior and leadership positions only.
+  exclude_titles:
+    - '\b(senior|sr\.?)\b'
+    - '\b(staff|principal|distinguished|fellow)\b'
+    - '\b(director|vp|vice president|head of|chief|cto)\b'
+    - '\b(engineering manager|manager|management)\b'
+    - '\barchitect\b'
+
+  # Location filters
+  locations:
+    - india
+    - bangalore
+    - bengaluru
+    - jaipur
+    - pune
+    - hyderabad
+    - gurgaon
+    - gurugram
+    - noida
+    - delhi
+    - mumbai
+    - chennai
+    - ahmedabad
+    - kolkata
+    - indore
+    - chandigarh
+    - kochi
+    - remote
+    - work from home
+
+  allow_remote: true
+
+  # Drop postings older than this.
+  max_age_days: 30
+
+# --- LLM stages -------------------------------------------------------------
+screen_batch_size: 8
+screen_jd_chars: 1400
+draft_jd_chars: 6000
+score_threshold: 7.0
+max_per_digest: 5
+
+# --- paths ------------------------------------------------------------------
+companies_file: companies.yaml
+profile_file: profile.json
+seen_file: seen.json
+digest_file: out/digest.html
+tracker_csv: out/tracker.csv
