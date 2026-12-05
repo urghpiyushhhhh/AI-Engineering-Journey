@@ -44,5 +44,3 @@ if __name__ == "__main__":
     result = graph.invoke({"number": 5})
     print (result)
 
-
-    ssss
